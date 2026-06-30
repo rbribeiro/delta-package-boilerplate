@@ -1,0 +1,9 @@
+node_modules/
+dist/
+CLAUDE.md
+
+# Build output of the demo (regenerate with `npm run demo`)
+examples/*.html
+
+*.log
+.DS_Store

@@ -1,0 +1,51 @@
+/*
+ * Component styles for this package, shipped as dist/pack.css and inlined by
+ * delta-lang BEFORE the author theme.
+ *
+ * Conventions (matching delta core):
+ *   - Style by class, not by raw tag, so authors can re-skin without specificity
+ *     fights.
+ *   - Reference delta's `--delta-*` design tokens where it helps, always with a
+ *     fallback so the package still looks right outside a delta document.
+ *   - OFFLINE INVARIANT: no `@import` and no remote `url(...)`. The compiled HTML
+ *     must reference nothing external. (delta warns if you break this.)
+ */
+
+/* ---- <example-box> (block) ---------------------------------------------- */
+
+delta-example-box {
+  display: block;
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--delta-rule, #e5e7eb);
+  border-left: 4px solid var(--delta-accent, #2563eb);
+  border-radius: 8px;
+  color: var(--delta-ink, #1f2937);
+}
+
+delta-example-box .example-box-header {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+  color: var(--delta-accent, #2563eb);
+}
+
+/* ---- <example-mark> (inline + pop-over) --------------------------------- */
+
+/* The trigger is inline; the bubble itself reuses delta's shared `.delta-pop`
+   shell (arrow, shadow, offline positioning). We only add sizing on top via the
+   extra `.example-mark-pop` class. */
+delta-example-mark.example-mark {
+  border-bottom: 1px dashed var(--delta-accent, #2563eb);
+  cursor: help;
+}
+
+delta-example-mark.example-mark:focus-visible {
+  outline: 2px solid var(--delta-accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.delta-pop.example-mark-pop {
+  max-width: 20rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}

@@ -1,0 +1,39 @@
+{
+  "name": "delta-example",
+  "version": "0.1.0",
+  "description": "Boilerplate for a delta-lang package: two minimal example tags (<example-box>, <example-mark>) to copy and rename.",
+  "keywords": [
+    "delta-lang",
+    "delta",
+    "delta-package",
+    "custom-elements"
+  ],
+  "license": "MIT",
+  "author": "Your Name <your.email@example.com>",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "delta": {
+    "tags": [
+      "example-box",
+      "example-mark"
+    ],
+    "js": "dist/pack.js",
+    "css": "dist/pack.css",
+    "needs": [],
+    "deltaVersion": ">=0.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "demo": "npm run build && delta build examples/demo.dlt -o examples/demo.html",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "delta-lang": "^0.2.0",
+    "esbuild": "^0.28.1",
+    "typescript": "^6.0.3"
+  }
+}

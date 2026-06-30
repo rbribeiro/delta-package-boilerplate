@@ -1,0 +1,33 @@
+<document lang="en">
+  <!-- Pull this package in from the repo root (its package.json `delta` field is
+       the manifest). `npm run demo` builds dist/ first, then compiles this file.
+       A consumer of the PUBLISHED package would instead write
+       <import src="delta-example" /> after `npm install delta-example`. -->
+  <import src=".." />
+
+  <title>Delta package boilerplate — demo</title>
+
+  <section id="sec:demo">
+    <title>Two example tags</title>
+
+    A block element builds its chrome from its children. With a &lt;title&gt;
+    child, that becomes the header:
+
+    <example-box>
+      <title>A heading</title>
+      This box's header is rendered by the custom element in the browser, from the
+      tag the compiler shipped.
+    </example-box>
+
+    With no &lt;title&gt;, it falls back to a localized label via
+    <example-mark note="window.Delta.t(key, fallback) returns the host's localized string for key, or the package's own fallback.">window.Delta.t</example-mark>:
+
+    <example-box>
+      The header here comes from the package's own default label.
+    </example-box>
+
+    And an inline element can reveal a pop-over —
+    <example-mark note="Rendered by window.Delta.popover: an offline-safe, auto-positioned bubble.">click me</example-mark>
+    — fully offline.
+  </section>
+</document>
